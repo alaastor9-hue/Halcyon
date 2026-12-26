@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http: https:; connect-src 'self' http: https:; media-src http: https:">
+<title>Halcyon</title><link rel="stylesheet" href="style.css">
+<aside><button id="add">+ Новая вкладка</button><div id="favs"></div><div id="tabs"></div>
+  <div id="ny"><span>Время до Нового года</span><span id="left"></span><img id="tree" src="tree.png" alt="Ёлка"><canvas id="snow"></canvas></div>
+  <div id="player"><button id="radiobtn">📻 <span>Радио</span></button><button id="play">▶</button><button id="mute">🔊</button><input type="range" id="vol" min="0" max="1" step="0.05"><div id="now"></div></div>
+  <footer><button id="setBtn">Настройки</button><button id="pwBtn">Пароли</button></footer></aside>
+<div id="tabbar" hidden><button id="plus" title="Новая вкладка (Ctrl+T)">+</button></div>
+<header><button id="back" title="Назад (Alt+←)">←</button><button id="fwd" title="Вперёд (Alt+→)">→</button>
+  <button id="reload" title="Обновить">↻</button><button id="home" title="Домой">⌂</button>
+  <input id="url" placeholder="Введите адрес или запрос"><span id="pipbar" hidden><button id="pipback">−10</button><button id="pipfwd">+10</button><input type="range" id="pipvol" min="0" max="1" step="0.05" title="Громкость видео"></span><button id="pipbtn" title="Видео в отдельном окне">⧉</button><button id="star" title="В избранное (Ctrl+D)">☆</button></header>
+<main id="views"></main>
+<div id="radio" hidden><form id="rfind"><input id="rq" placeholder="Поиск станции или жанра"><button>Найти</button></form><h3>От разработчиков</h3><div id="dev"></div><h3>Мои станции</h3><div id="mine"></div><div id="found"></div></div>
+<div id="game" hidden><h3>Нет интернета? Полетаем</h3><canvas id="flappy" width="320" height="240" tabindex="0"></canvas><button id="retry">Повторить загрузку</button></div>
+<canvas id="sky"></canvas>
+<dialog id="settings">
+  <nav><button data-page="general">Основные</button><button data-page="themes">Темы</button><button data-page="community">Сообщество</button><button data-page="passwords">Пароли</button></nav>
+  <section id="general"><label class="row"><span>Вкладки</span><select id="tabpos"><option value="left">Слева</option><option value="top">Сверху</option></select></label><label class="row"><span>Поисковик</span><select id="engine"></select></label>
+    <label class="row"><span>Блокировать рекламу</span><input type="checkbox" id="adblock"></label>
+    <label class="row"><span>Снежинки (новогодняя тема)</span><input type="checkbox" id="snowon"></label>
+    <label class="row"><span>Язык</span><select id="lang"><option value="system">Как в системе</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+    <button id="playgame">Офлайн-игра</button>
+    <button id="testparty">Проверить салют</button>
+    <button id="extadd">Добавить расширение из папки</button><p id="extmsg"></p><div id="exts"></div></section>
+  <section id="themes"><div id="presets"></div><div id="colors"></div>
+    <label class="row"><span>Картинка фона</span><input type="file" id="timg" accept="image/png,image/jpeg,image/webp"></label>
+    <button id="noimg">Убрать картинку</button><input id="tname" placeholder="Название темы"><button id="tsave">Сохранить тему</button><button id="texport">Экспорт темы</button><button id="timport">Импорт темы</button><input type="file" id="tfile" accept=".json" hidden></section>
+  <section id="community"><p>Обсуждения, ошибки и идеи:</p><div id="social"></div></section>
+  <section id="passwords"><form id="lock"><p id="lockmsg"></p><input type="password" id="master"><button>Открыть</button></form>
+    <div id="vault" hidden><div id="pwlist"></div><input type="password" id="expass" placeholder="Пароль доступа для экспорта"><button id="pwexport">Экспорт</button><button id="pwimport">Импорт</button><p id="pwmsg"></p></div></section>
+  <form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="tr"><p id="trsrc"></p><h3 id="trout"></h3><button id="trcopy">Копировать перевод</button><form method="dialog"><button>Закрыть</button></form></dialog>
+<script src="i18n.js"></script><script src="ui.js"></script><script src="features.js"></script><script src="fav.js"></script><script src="newyear.js"></script><script src="stations.js"></script><script src="radio.js"></script><script src="passui.js"></script><script src="social.js"></script><script src="game.js"></script><script src="layout.js"></script><script src="tabs-extra.js"></script><script src="lang.js"></script></html>
